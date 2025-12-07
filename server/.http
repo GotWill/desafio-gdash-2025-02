@@ -1,0 +1,83 @@
+POST http://localhost:3000/users
+content-type: application/json
+
+
+{
+    "name": "admin",
+    "password": "123456",
+    "email": "admin@example.com"
+}
+
+####
+Put http://localhost:3000/users/693349c71a6c0164c3dc7ad5
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTJjZGI2MDcxNGNkZjA3YmI5MzI5NmQiLCJuYW1lIjoidGVzdGUiLCJlbWFpbCI6Imd1ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc2NDU1MTAxMiwiZXhwIjoxNzY1MTU1ODEyfQ.rlVJVURVhYFwN3GsYhKgmwD_z6Eh-73BF8drfuuKHbw
+
+
+{
+    "name": "willian",
+    "password": "123456",
+    "email": "central@gmail.com"
+}
+
+####
+DELETE http://localhost:3000/users/693349c71a6c0164c3dc7ad5
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTMyNTNkNjdjNDM0MzU3ODU2MDQxMTgiLCJuYW1lIjoiYWRtaW4iLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY0OTEwMzUwLCJleHAiOjE3NjU1MTUxNTB9.2uLooj-sS-X4zLjSmcS34zeaMRyTc656oB4c4z-Silw
+
+####
+GET http://localhost:3000/users
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTMyNTNkNjdjNDM0MzU3ODU2MDQxMTgiLCJuYW1lIjoiYWRtaW4iLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY0OTEwMzUwLCJleHAiOjE3NjU1MTUxNTB9.2uLooj-sS-X4zLjSmcS34zeaMRyTc656oB4c4z-Silw
+
+####
+POST http://localhost:3000/auth/login
+content-type: application/json
+
+{
+    "password": "123456",
+    "email": "central@gmail.com"
+}
+
+###
+POST http://localhost:3000/weather
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTMyNTNkNjdjNDM0MzU3ODU2MDQxMTgiLCJuYW1lIjoiYWRtaW4iLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY0OTEwMzUwLCJleHAiOjE3NjU1MTUxNTB9.2uLooj-sS-X4zLjSmcS34zeaMRyTc656oB4c4z-Silw
+
+
+{
+  "timestamp": "2025-12-05T18:00:00-03:00",
+  "location_name": "São Paulo - SP -",
+  "temperature_2m": 23.7,
+  "relative_humidity_2m": 68,
+  "apparent_temperature": 25.1,
+  "rain": 0.4,
+  "wind_speed_10m": 12.3,
+  "precipitation_probability": 30,
+  "weather_code": 3
+}
+
+
+####
+GET http://localhost:3000/weather
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTMyNTNkNjdjNDM0MzU3ODU2MDQxMTgiLCJuYW1lIjoiYWRtaW4iLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY0OTEwMzUwLCJleHAiOjE3NjU1MTUxNTB9.2uLooj-sS-X4zLjSmcS34zeaMRyTc656oB4c4z-Silw
+
+
+###
+GET http://localhost:3000/weather/export?format=csv
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTJjZGI2MDcxNGNkZjA3YmI5MzI5NmQiLCJuYW1lIjoidGVzdGUiLCJlbWFpbCI6Imd1ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc2NDU1MTAxMiwiZXhwIjoxNzY1MTU1ODEyfQ.rlVJVURVhYFwN3GsYhKgmwD_z6Eh-73BF8drfuuKHbw
+
+
+
+####
+Get http://localhost:3000/auth/me
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmE2MjEyYmRkNmU2NGIzZmI5MzVkOCIsIm5hbWUiOiJ3aWxsaWFuIiwiZW1haWwiOiJ0ZXN0ZWZkQGdtYWlsLmNvbSIsImlhdCI6MTc2NDM4NTMxNiwiZXhwIjoxNzY0OTkwMTE2fQ.KwL4hUKNvYMh4rMn0SZ5YRiiUm-w8JK-j3tU-2MIdTI
+
+
+
+###
+GET http://localhost:3000/weather/insights
+content-type: application/json

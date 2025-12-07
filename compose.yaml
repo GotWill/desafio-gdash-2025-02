@@ -1,0 +1,68 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq_management
+    ports:
+      - 5672:5672
+      - 15672:15672
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    volumes:
+    - rabbitmq_data:/var/lib/rabbitmq
+    restart: always
+  python:
+    container_name: weather_python
+    image: weather:v1
+    build: ./python
+    restart: unless-stopped
+    environment:
+      host: rabbitmq             
+      port: 5672
+      user: guest
+      password: guest
+      exchange: weather          
+      routing_key: weather.data   
+    depends_on:
+      - rabbitmq
+    volumes:
+      - ./python:/app
+    
+  go:
+    container_name: weather_go
+    image: weather-go:v1
+    build: ./go
+    restart: unless-stopped
+    environment:
+     RABBITMQ_URI: amqp://guest:guest@rabbitmq:5672/  
+     RABBITMQ_EXCHANGE: weather                        
+     RABBITMQ_QUEUE: weather                           
+     RABBITMQ_ROUTING_KEY: weather.data               
+     NEST_API_URL: http://nest:3000/weather
+    depends_on:
+      - rabbitmq
+      - backend_nest
+  
+  backend_nest:
+    container_name: nest
+    image: nest:v1
+    build: ./server
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+  frontend:
+    container_name: front
+    image: frontend:v1
+    build: ./front
+    environment:
+      - VITE_BACKEND_URL=http://localhost:3000
+    ports:
+      - 8080:8080
+    volumes:
+      - ./front:/app
+      - /app/node_modules
+volumes:
+  rabbitmq_data:
